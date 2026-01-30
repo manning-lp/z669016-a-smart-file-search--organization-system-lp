@@ -1,2 +1,2 @@
-# building-a-smart-file-search-organization-system-lp-author
-Repository for liveProject: Building a Smart File Search &amp; Organization System
+# a-smart-file-search-&-organization-system-lp-author
+Repository for liveProject: A Smart File Search & Organization System

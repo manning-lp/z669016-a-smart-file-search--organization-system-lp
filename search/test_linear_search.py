@@ -68,7 +68,7 @@ class Test(TestCase):
             linear_search(self.file_records, "invalid", "file3.pdf", comparator=contains, on_missing="match_none")
 
     def test_linear_search_empty(self):
-        result = linear_search([], "name", "file3.pdf")
+        result = linear_search([], "name", "file3.pdf", on_missing="error")
         self.assertEqual(0, len(result))
 
     def test_linear_search_invalid_on_missing(self):

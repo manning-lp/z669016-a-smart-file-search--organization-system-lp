@@ -3,8 +3,10 @@ from unittest import TestCase
 from search.linear_search import linear_search
 from test import FileRecord
 
+
 def contains(a, b):
     return b in a
+
 
 class Test(TestCase):
     def setUp(self):
@@ -14,8 +16,8 @@ class Test(TestCase):
             FileRecord("file3.pdf", 500, "2023-10-15"),
             FileRecord("file4.mp3", 8000, "2023-09-01"),
             FileRecord("file5.docx", 300, "2023-11-02"),
-            {"name" : "FILE3.PDF", "size" : 500, "date" : "2023-10-15"},
-            {"size" : 500, "date" : "2023-10-15"},
+            {"name": "FILE3.PDF", "size": 500, "date": "2023-10-15"},
+            {"size": 500, "date": "2023-10-15"},
         ]
 
     def test_linear_search_existing_attribute(self):
@@ -37,7 +39,8 @@ class Test(TestCase):
     def test_linear_search_existing_normalized_comparator_max(self):
         result = linear_search(self.file_records, "name", "file", normalize=str.lower, comparator=contains)
         self.assertEqual(6, len(result))
-        result = linear_search(self.file_records, "name", "file", normalize=str.lower, comparator=contains, max_results=1)
+        result = linear_search(self.file_records, "name", "file", normalize=str.lower, comparator=contains,
+                               max_results=1)
         self.assertEqual(1, len(result))
 
     def test_linear_search_nonexistent(self):

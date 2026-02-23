@@ -114,14 +114,14 @@ from typing import Any, Callable, Iterable, List, Optional
 
 
 def linear_search(
-    file_records: Iterable[Any],
-    attribute: str,
-    value: Any,
-    *,
-    max_results: Optional[int] = None,
-    normalize: Optional[Callable[[Any], Any]] = None,
-    comparator: Optional[Callable[[Any, Any], bool]] = None,
-    on_missing: str = "skip",
+        file_records: Iterable[Any],
+        attribute: str,
+        value: Any,
+        *,
+        max_results: Optional[int] = None,
+        normalize: Optional[Callable[[Any], Any]] = None,
+        comparator: Optional[Callable[[Any, Any], bool]] = None,
+        on_missing: str = "skip",
 ) -> List[Any]:
     """
     Return all records in `file_records` whose `attribute` equals `value`,
@@ -173,7 +173,7 @@ def linear_search(
 
     results = []
 
-    eq  = comparator if comparator is not None else (lambda a, b: a == b)
+    eq = comparator if comparator is not None else (lambda a, b: a == b)
 
     def _norm(x: Any) -> Any:
         # Don't call normalize if x is None as it could raise an exception

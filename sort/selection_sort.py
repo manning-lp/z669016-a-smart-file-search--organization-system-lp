@@ -32,6 +32,7 @@ Implementation Hints:
 
 Below is a skeleton code with detailed comments.
 """
+from search.binary_search import _value_of
 
 def selection_sort(file_records, attribute):
     """
@@ -50,6 +51,14 @@ def selection_sort(file_records, attribute):
         The same list, but sorted in-place.
     """
 
-    # Write your code here
+    if len(file_records) == 0:
+        return []
+
+    for i in range(len(file_records)):
+        min_index = i
+        for j in range(i+1, len(file_records)):
+            if _value_of(file_records[j],attribute) < _value_of(file_records[min_index], attribute):
+                min_index = j
+        file_records[i], file_records[min_index] = file_records[min_index], file_records[i]
     
     return file_records

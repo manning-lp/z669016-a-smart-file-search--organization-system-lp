@@ -24,6 +24,9 @@ Implementation Hints:
 - Compare performance with Selection Sort for large data.
 """
 
+from search.binary_search import _value_of
+
+
 def optimized_sort(file_records, attribute):
     """
     Sorts a list of file_records using Python's built-in sort (Timsort).
@@ -46,8 +49,4 @@ def optimized_sort(file_records, attribute):
     - It has an average time complexity of O(n log n), making it much faster than Selection Sort
       for large datasets.
     """
-    # Use Python's built-in sort with a key function that retrieves the specified attribute.
-
-    # write your code here
-    
-    return file_records
+    return sorted(file_records, key=lambda x: _value_of(x, attribute))

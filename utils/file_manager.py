@@ -16,10 +16,11 @@ Use Cases:
 1. Managing a list of file records with add, view, search, and sort functionalities.
 2. Providing input data for external search and sorting functions.
 """
-
+import os
+import time
 from datetime import datetime
 from search import linear_search, binary_search
-from sort import selection_sort, optimized_sort
+from sort import selection_sort, optimized_sort, merge_sort, bubble_sort, quick_sort
 
 
 # ---------------------------------------------------------------------------
@@ -63,9 +64,34 @@ class FileManager:
     - Sorting (selection sort and optimized sort).
     """
 
-    def __init__(self):
+    def __init__(self, files=None):
         # Initialize an empty list to store FileRecord objects.
-        self.files = []
+        self.files = files if files is not None else []
+
+    @staticmethod
+    def for_folder(root: str = "./") -> FileManager:
+        """
+        Creates a FileManager instance for a given folder.
+        """
+        return FileManager(FileManager._load_files(root))
+
+    @staticmethod
+    def _load_files(root: str = "./"):
+        if root.startswith("~"):
+            root = os.path.expanduser(root)
+
+        file_records = []
+        for path in os.scandir(root):
+            try:
+                if not path.is_symlink() and path.is_file():
+                    struct_time = time.localtime(path.stat().st_mtime)
+                    file_records.append(
+                        FileRecord(path.name, path.stat().st_size, time.strftime("%Y-%m-%d", struct_time)))
+                elif not path.is_symlink() and path.is_dir():
+                    file_records.extend(FileManager._load_files(path.path))
+            except PermissionError:
+                pass
+        return file_records
 
     def add_file(self, name, size, creation_date):
         """
@@ -104,7 +130,6 @@ class FileManager:
         for idx, file in enumerate(self.files, start=1):
             print(f"{idx}. Name: {file.name}, Size: {file.size}, Created: {file.creation_date}")
 
-    # Milestone 1: Linear Search
     def linear_search(self, attribute, value):
         """
         Performs a Linear Search for files matching a specific attribute and value.
@@ -157,10 +182,11 @@ class FileManager:
 
         Returns:
         --------
-        None
+        self
         """
         # Call the selection_sort function from the 'sort' module.
         selection_sort.selection_sort(self.files, attribute)
+        return self
 
     # Milestone 4: Optimized Sort
     def optimized_sort(self, attribute):
@@ -174,7 +200,56 @@ class FileManager:
 
         Returns:
         --------
-        None
+        self
         """
-        # Call the optimized_sort function from the 'sort' module.
         optimized_sort.optimized_sort(self.files, attribute)
+        return self
+
+
+    def merge_sort(self, attribute):
+        """
+        Sorts files by a specified attribute using merge sort.
+
+        Parameters:
+        -----------
+        attribute : str
+            The attribute to sort by (e.g., 'name', 'size', 'creation_date').
+
+        Returns:
+        --------
+        self
+        """
+        merge_sort.merge_sort(self.files, attribute)
+        return self
+
+    def bubble_sort(self, attribute):
+        """
+        Sorts files by a specified attribute using bubble sort.
+
+        Parameters:
+        -----------
+        attribute : str
+            The attribute to sort by (e.g., 'name', 'size', 'creation_date').
+
+        Returns:
+        --------
+        self
+        """
+        bubble_sort.bubble_sort(self.files, attribute)
+        return self
+
+    def quick_sort(self, attribute):
+        """
+        Sorts files by a specified attribute using quick sort.
+
+        Parameters:
+        -----------
+        attribute : str
+            The attribute to sort by (e.g., 'name', 'size', 'creation_date').
+
+        Returns:
+        --------
+        self
+        """
+        quick_sort.quick_sort(self.files, attribute)
+        return self

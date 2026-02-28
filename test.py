@@ -1,8 +1,14 @@
 import time
+from typing import Any
+
 from search.linear_search import linear_search
 from search.binary_search import binary_search
 from sort.selection_sort import selection_sort
+from sort.merge_sort import merge_sort
+from sort.quick_sort import quick_sort
+from sort.bubble_sort import bubble_sort
 from sort.optimized_sort import optimized_sort
+from utils.file_manager import FileManager
 
 
 class FileRecord:
@@ -24,9 +30,10 @@ file_records = [
     FileRecord("file2.jpg", 2000, "2023-10-12"),
     FileRecord("file3.pdf", 2, "2023-10-15"),
     FileRecord("file4.mp3", 8000, "2023-09-01"),
-    {"name":"file3.pdf", "size":3, "date":"2023-10-15"},
+    {"name": "file3.pdf", "size": 3, "date": "2023-10-15"},
     FileRecord("file5.docx", 300, "2023-11-02")
 ]
+
 
 # Test Linear Search
 def test_linear_search():
@@ -36,6 +43,7 @@ def test_linear_search():
     end_time = time.time()
     print("Linear Search Result:", result)
     print(f"Execution Time: {end_time - start_time:.6f} seconds")
+
 
 # Binary Search test that runs wrapper, iterative, and recursive (if available)
 def test_binary_search():
@@ -65,6 +73,7 @@ def test_binary_search():
         names = [(r["name"] if isinstance(r, dict) else r.name) for r in result]
         print(f"{label.capitalize():>10}: matches={len(result)} -> {names} | {elapsed:.6f}s")
 
+
 # Test Selection Sort
 def test_selection_sort():
     print("\n--- Selection Sort Test ---")
@@ -76,6 +85,7 @@ def test_selection_sort():
     print("Selection Sort Result:", sorted_records)
     print(f"Execution Time: {end_time - start_time:.6f} seconds")
 
+
 # Test Optimized Sort (Timsort)
 def test_optimized_sort():
     print("\n--- Optimized Sort Test ---")
@@ -86,8 +96,97 @@ def test_optimized_sort():
     print("Optimized Sort Result:", sorted_records)
     print(f"Execution Time: {end_time - start_time:.6f} seconds")
 
+
+# Test Merge Sort
+def test_merge_sort():
+    print("\n--- Merge Sort Test ---")
+    unsorted_records = file_records.copy()
+    start_time = time.time()
+    sorted_records = merge_sort(unsorted_records, "size")
+    end_time = time.time()
+    print("Merge Sort Result:", sorted_records)
+    print(f"Execution Time: {end_time - start_time:.6f} seconds")
+
+
+# Test Quick Sort
+def test_quick_sort():
+    print("\n--- Quick Sort Test ---")
+    unsorted_records = file_records.copy()
+    start_time = time.time()
+    sorted_records = quick_sort(unsorted_records, "size")
+    end_time = time.time()
+    print("Quick Sort Result:", sorted_records)
+    print(f"Execution Time: {end_time - start_time:.6f} seconds")
+
+
+# Test Bubble Sort
+def test_bubble_sort():
+    print("\n--- Bubble Sort Test ---")
+    unsorted_records = file_records.copy()
+    start_time = time.time()
+    sorted_records = bubble_sort(unsorted_records, "size")
+    end_time = time.time()
+    print("Bubble Sort Result:", sorted_records)
+    print(f"Execution Time: {end_time - start_time:.6f} seconds")
+
+
+def test_sort_compare_unsorted():
+    files = []
+    for _ in range(1000):
+        files.extend(file_records)
+    print("Compare an unsorted list of {len(files)} files:")
+    compare_sort(files)
+
+
+def test_sort_compare_sorted():
+    files = []
+    for _ in range(1000):
+        files.extend(file_records)
+    files = optimized_sort(files, "name")
+
+    print("Compare a sorted list of {len(files)} files:")
+    compare_sort(files)
+
+
+def compare_sort(files: list[Any]):
+    fm = FileManager(files.copy())
+    start_time = time.time()
+    fm.optimized_sort("name")
+    end_time = time.time()
+    print(f"Optimized Sort Time: {end_time - start_time:.6f} seconds")
+
+    fm = FileManager(files.copy())
+    start_time = time.time()
+    fm.selection_sort("name")
+    end_time = time.time()
+    print(f"Selection Sort Time: {end_time - start_time:.6f} seconds")
+
+    fm = FileManager(files.copy())
+    start_time = time.time()
+    fm.bubble_sort("name")
+    end_time = time.time()
+    print(f"Bubble Sort Time: {end_time - start_time:.6f} seconds")
+
+    fm = FileManager(files.copy())
+    start_time = time.time()
+    fm.merge_sort("name")
+    end_time = time.time()
+    print(f"Merge Sort Time: {end_time - start_time:.6f} seconds")
+
+    fm = FileManager(files.copy())
+    start_time = time.time()
+    fm.quick_sort("name")
+    end_time = time.time()
+    print(f"Quick Sort Time: {end_time - start_time:.6f} seconds")
+
+
 if __name__ == "__main__":
     test_linear_search()
     test_binary_search()
     test_selection_sort()
-    # test_optimized_sort()
+    test_merge_sort()
+    test_quick_sort()
+    test_bubble_sort()
+    test_optimized_sort()
+    test_sort_compare_unsorted()
+    test_sort_compare_sorted()

@@ -9,31 +9,10 @@ Theory and Explanation:
 2. It finds the minimum element in the unsorted part of the list 
    and swaps it with the element at the beginning of that part.
 3. Time Complexity: O(n^2).
-
-Why Selection Sort?
--------------------
-- Conceptually simple and easy to follow.
-- Not efficient for large datasets, but good for demonstration.
-
-Milestone 3 (Guidance):
------------------------
-Implement a function to sort files by attributes (e.g., name, size, date)
-using Selection Sort.
-
-Implementation Hints:
----------------------
-- Accept a list and the attribute to sort by.
-- For i in range(len(list)):
-  * Set min_index = i
-  * For j in range(i+1, len(list)):
-    - If file_records[j][attribute] < file_records[min_index][attribute],
-      update min_index
-  * Swap items at i and min_index.
-
-Below is a skeleton code with detailed comments.
 """
 
 from search.binary_search import _value_of
+
 
 def selection_sort(file_records, attribute):
     if not file_records:
@@ -41,10 +20,10 @@ def selection_sort(file_records, attribute):
 
     for i in range(len(file_records)):
         min_index = i
-        for j in range(i+1, len(file_records)):
-            if _value_of(file_records[j],attribute) < _value_of(file_records[min_index],attribute):
+        for j in range(i + 1, len(file_records)):
+            if _value_of(file_records[j], attribute) < _value_of(file_records[min_index], attribute):
                 min_index = j
 
         file_records[i], file_records[min_index] = file_records[min_index], file_records[i]
-    
+
     return file_records
